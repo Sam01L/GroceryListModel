@@ -1,16 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.grocerylistmodel.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.grocerylistmodel.HelloController">
+    <children>
+        <BorderPane prefHeight="568.0" prefWidth="600.0">
+            <top>
+                <HBox prefHeight="69.0" prefWidth="600.0" style="-fx-background-color: #D3D3D3;" BorderPane.alignment="CENTER">
+                    <children>
+                        <AnchorPane prefHeight="69.0" prefWidth="602.0">
+                            <children>
+                                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="212.0" layoutY="16.0" prefHeight="37.0" prefWidth="177.0" text="User's Grocery List" textAlignment="CENTER">
+                                    <font>
+                                        <Font size="20.0" />
+                                    </font></Label>
+                                <Button fx:id="notiifcationButton" layoutX="487.0" layoutY="22.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" text="Notification" visible="false" />
+                            </children>
+                        </AnchorPane>
+                    </children>
+                </HBox>
+            </top>
+            <left>
+                <VBox prefHeight="452.0" prefWidth="248.0" style="-fx-background-color: #E1D9D1;" BorderPane.alignment="CENTER">
+                    <children>
+                        <ListView fx:id="ingredientList" onMouseClicked="#ingredientSelected" prefHeight="200.0" prefWidth="200.0" />
+                        <AnchorPane prefHeight="0.0" prefWidth="248.0">
+                            <children>
+                                <Button fx:id="addRowBtn" layoutY="1.0" mnemonicParsing="false" onAction="#addRow" prefHeight="39.0" prefWidth="125.0" text="ADD">
+                                    <font>
+                                        <Font name="Avenir Black" size="13.0" />
+                                    </font>
+                                </Button>
+                                <Button fx:id="deleteRowBtn" layoutX="125.0" layoutY="1.0" mnemonicParsing="false" onAction="#deleteRow" prefHeight="39.0" prefWidth="119.0" text="DELETE">
+                                    <font>
+                                        <Font name="Avenir Black" size="13.0" />
+                                    </font>
+                                </Button>
+                            </children>
+                        </AnchorPane>
+                        <Button fx:id="selectImageBtn" mnemonicParsing="false" onAction="#imageSelected" prefHeight="141.0" prefWidth="266.0" text="Select Image">
+                            <font>
+                                <Font name="Avenir Black" size="12.0" />
+                            </font>
+                        </Button>
+                    </children>
+                </VBox>
+            </left>
+            <center>
+                <Pane prefHeight="499.0" prefWidth="352.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <TextField fx:id="brandText" alignment="CENTER" layoutX="152.0" layoutY="225.0" onKeyTyped="#brandEntered" />
+                        <TextField fx:id="storeText" alignment="CENTER" layoutX="152.0" layoutY="318.0" onKeyTyped="#storeEntered" promptText="eg. ALDI, GIANT" />
+                        <TextField fx:id="quantityText" alignment="CENTER" layoutX="152.0" layoutY="359.0" onKeyTyped="#quantityEntered" promptText="eg. 1, 2, 3, 4" />
+                        <Text fx:id="brandLabel" layoutX="14.0" layoutY="243.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Brand" textAlignment="CENTER" wrappingWidth="123.21630859375">
+                            <font>
+                                <Font name="Avenir Black" size="15.0" />
+                            </font>
+                        </Text>
+                        <Text fx:id="storeLabel" layoutX="14.0" layoutY="336.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Store" textAlignment="CENTER" wrappingWidth="123.21630859375">
+                            <font>
+                                <Font name="Avenir Black" size="15.0" />
+                            </font>
+                        </Text>
+                        <Text fx:id="expirationLabel" layoutX="14.0" layoutY="292.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Expiration Date" textAlignment="CENTER" wrappingWidth="123.21630859375">
+                            <font>
+                                <Font name="Avenir Black" size="15.0" />
+                            </font>
+                        </Text>
+                        <Text fx:id="quantityLabel" layoutX="14.0" layoutY="377.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Quantity" textAlignment="CENTER" wrappingWidth="123.21630859375">
+                            <font>
+                                <Font name="Avenir Black" size="15.0" />
+                            </font>
+                        </Text>
+                        <DatePicker fx:id="expirationDate" layoutX="152.0" layoutY="273.0" onAction="#expirationSelected" />
+                        <ImageView fx:id="groceryImage" fitHeight="185.0" fitWidth="255.0" layoutX="49.0" layoutY="21.0" onMouseClicked="#imageSelected" pickOnBounds="true" preserveRatio="true" />
+                        <CheckBox fx:id="stockChecked" layoutX="138.0" layoutY="406.0" mnemonicParsing="false" onAction="#stockCheckbox" prefHeight="18.0" prefWidth="77.0" text="Stocked" />
+                    </children>
+                </Pane>
+            </center>
+        </BorderPane>
+    </children>
+</AnchorPane>
